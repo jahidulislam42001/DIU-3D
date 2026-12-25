@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daffodil campus in 3D</title>
+<meta name="claude:search" content="Interactive 3D model of the Daffodil International University (DIU) campus, Daffodil Smart City, Birulia, Savar, Dhaka. Turn and zoom with a finger, jump to set views, change the time of day from morning to night, start a guided flight or walk around on foot. Full-screen realistic architectural scene, also called a virtual campus tour.">
+<meta name="description" content="Explore the Daffodil International University campus in 3D on your phone.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#9fc3dd">
+<meta property="og:title" content="Daffodil campus in 3D">
+<meta property="og:description" content="Turn, zoom and walk around Daffodil Smart City on your phone, by day and by night.">
+<meta property="og:image" content="https://raw.githubusercontent.com/jahidulislam42001/DIU-3D/main/docs/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.js"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="3D view of the Daffodil International University campus. Drag to turn, pinch or scroll to zoom." tabindex="0"></canvas>
+<div id="names" aria-hidden="true"></div>
+
+<header>
+  <h1>Daffodil campus</h1>
+  <p id="place">Daffodil Smart City, Birulia</p>
+</header>
+
+<div id="tools">
+  <button id="tour" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><span>Tour</span></button>
+  <button id="walk" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="13" cy="4.200" r="2"/><path d="M12.500 8l-2 6 3.500 3 1 5M10.500 14L8 21M12.500 8l3 3.500 3 1M12.500 8L8.500 10l-1 3.500" class="line"/></svg><span>Walk</span></button>
+  <button id="label" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0113 0c0 5-6.500 11-6.500 11z" class="line"/><circle cx="12" cy="10" r="2.200"/></svg><span>Names</span></button>
+  <button id="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500" class="line"/><path d="M12 11v5.500M12 7.500v.6" class="line"/></svg><span>About</span></button>
+</div>
+
+<nav>
+  <div id="times" role="group" aria-label="Time of day"></div>
+  <div id="views" role="group" aria-label="Views"></div>
+</nav>
+
+<div id="stick" hidden><i></i></div>
+<p id="hint" role="status"></p>
+
+<dialog id="info">
+  <h2>About this model</h2>
+  <p>The campus was modelled from scratch in Blender. The layout follows map outlines and satellite views, and the buildings follow photos of the campus.</p>
+  <p>The backs of the buildings, the roofs, the student halls and the rooms are partly estimated, because fewer photos show them.</p>
+  <p>Outlines of surrounding buildings, roads and water: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://overturemaps.org">Overture Maps Foundation</a>.</p>
+  <p>This is an independent model. It is not an official product of Daffodil International University.</p>
+  <button id="close">Close</button>
+</dialog>
+
+<div id="load">
+  <div>
+    <b>Daffodil campus</b>
+    <progress id="bar" max="1" value="0" aria-label="Loading"></progress>
+    <span id="msg">Loading the campus</span>
+  </div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
